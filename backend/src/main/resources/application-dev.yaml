@@ -1,0 +1,10 @@
+spring:
+  docker:
+    compose:
+      file: ../docker-compose.yml                   # path to the compose file, relative to backend/
+      lifecycle-management: start-only   # start it, but don't stop it when the app stops
+
+management:
+  endpoint:
+    health:
+      show-details: always
