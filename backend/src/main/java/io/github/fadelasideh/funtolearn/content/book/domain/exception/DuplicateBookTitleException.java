@@ -1,8 +1,10 @@
 package io.github.fadelasideh.funtolearn.content.book.domain.exception;
 
-public class DuplicateBookTitleException extends RuntimeException {
+import io.github.fadelasideh.funtolearn.common.exception.ConflictException;
+
+public class DuplicateBookTitleException extends ConflictException {
 
     public DuplicateBookTitleException(String title) {
-        super("A book with the title '" + title + "' already exists");
+        super(BookExceptionCode.DUPLICATE_BOOK_TITLE, "A book with the title '" + title + "' already exists");
     }
 }

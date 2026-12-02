@@ -4,6 +4,7 @@ import io.github.fadelasideh.funtolearn.content.book.dto.BookResponse;
 import io.github.fadelasideh.funtolearn.content.book.dto.CreateBookRequest;
 import io.github.fadelasideh.funtolearn.content.book.dto.UpdateBookRequest;
 import io.github.fadelasideh.funtolearn.content.book.service.BookService;
+import jakarta.validation.Valid;
 import java.net.URI;
 import java.util.List;
 import java.util.UUID;
@@ -19,6 +20,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
+
 
 @RestController
 @RequestMapping("/api/v1/books")
@@ -41,7 +43,7 @@ public class BookController {
     }
 
     @PostMapping
-    public ResponseEntity<BookResponse> create(@RequestBody CreateBookRequest request) {
+    public ResponseEntity<BookResponse> create(@Valid @RequestBody CreateBookRequest request) {
         BookResponse created = bookService.create(request);
         URI location = ServletUriComponentsBuilder.fromCurrentRequest()
                 .path("/{id}")
@@ -51,7 +53,7 @@ public class BookController {
     }
 
     @PutMapping("/{id}")
-    public BookResponse update(@PathVariable UUID id, @RequestBody UpdateBookRequest request) {
+    public BookResponse update(@PathVariable UUID id, @Valid @RequestBody UpdateBookRequest request) {
         return bookService.update(id, request);
     }
 
@@ -61,3 +63,4 @@ public class BookController {
         bookService.delete(id);
     }
 }
+    
